@@ -15,21 +15,21 @@ const secrets = {
   // Cookie set on example.com domain will be available for www.example.com too.
   cookieDomain: 'example.com',
 
-  // your DB config
+  // your production DB config
   // Admin user is used for initial tables creation (has CREATE, ALTER, DROP privileges)
   dbAdmin: {
-    database: 'database-name',
-    mysqlUser: 'adminUser',
-    mysqlPassword: 'very-very-safe-password',
-    mysqlHost: 'host'
+    database: 'koifly_dev', // defaults are for containerized MySQL server
+    mysqlUser: 'root',
+    mysqlPassword: 'secret',
+    mysqlHost: 'db'
   },
 
   // This mysql user will be used by app to update db (only UPDATE, INSERT privileges)
   dbApp: {
-    database: 'database-name',
-    mysqlUser: 'appUser',
-    mysqlPassword: 'very-safe-password',
-    mysqlHost: 'host'
+    database: 'koifly_dev',
+    mysqlUser: 'root',
+    mysqlPassword: 'secret',
+    mysqlHost: 'db'
   },
 
   // your auth cookie config

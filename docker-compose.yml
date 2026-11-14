@@ -1,5 +1,9 @@
 services:
   app:
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
     image: node:26-alpine
     working_dir: /app
     volumes:
@@ -8,3 +12,19 @@ services:
     ports:
       - 3000:3000
     command: sh -c "npm install && npm run db_migrate && npm run dev"
+  db:
+    image: mysql:8.0
+    volumes:
+      - koifly-mysql-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: koifly_dev
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  koifly-mysql-data:
