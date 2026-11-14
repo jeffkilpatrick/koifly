@@ -36,9 +36,9 @@ This app is designed for hang gliding and paragliding pilots who want to keep re
 * Create MySQL database, then run `npm run db_migrate` to create DB tables (note: this requires all previous steps to be done)
 
 Run in Development Mode:
-* `npm run dev` to start Hapi application server
-* `npm run webpack` in another terminal session to start webpack dev server
-* Keep these terminal sessions open while developing. Hot Module Reloading will pick up your code changes and reload your app.
+* `npm run dev` to start the Hapi.js application server and webpack dev server.
+  * If you prefer to run these separately, use `npm run dev:app` and `npm run dev:webpack`, respectively.
+* Keep the terminal session open while developing. Hot Module Reloading will pick up your code changes and reload your app.
 * You need to restart the webpack process if you make changes to the webpack configuration.
 
 Simple Production Setup:

@@ -1,0 +1,10 @@
+services:
+  app:
+    image: node:26-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    ports:
+      - 3000:3000
+    command: sh -c "npm install && npm run db_migrate && npm run dev"
