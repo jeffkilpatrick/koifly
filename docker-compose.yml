@@ -4,14 +4,14 @@ services:
       db:
         condition: service_healthy
         restart: true
-    image: node:26-alpine
+    build: .
     working_dir: /app
     volumes:
       - ./:/app
       - /app/node_modules
     ports:
       - 3000:3000
-    command: sh -c "npm install && npm run db_migrate && npm run dev"
+    command: npm run dev
   db:
     image: mysql:8.0
     volumes:
