@@ -1,0 +1,11 @@
+name: koifly-dev
+
+services:
+  app:
+    build:
+      target: dev
+    ports: !override
+      - 3000:3000
+    volumes:
+      - ./:/app
+      - /app/node_modules
