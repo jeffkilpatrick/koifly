@@ -38,9 +38,10 @@ const secrets = {
   cookieLifeTime: 1000 * 60 * 60 * 24 * 30, // one month
 
   // your mail agent config
-  mailgunHost: 'smtp.mailgun.org',
-  mailgunLogin: 'mailgun-login',
-  mailgunPassword: 'mailgun-password',
+  smtpHost: 'smtp.mailgun.org',
+  // smtpPort: 25,  // optional
+  smtpUser: 'mailgun-login',
+  smtpPassword: 'mailgun-password',
 
   // your google maps api key which is restricted to your server IP address
   // to be used on the backend.

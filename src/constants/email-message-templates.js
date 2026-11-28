@@ -1,6 +1,6 @@
 const emailMessageTemplates = {
   PASSWORD_CHANGE: {
-    from: 'Koifly <noreply@koifly.com>',
+    from: 'Koifly <noreply@jeffkilpatrick.com>',
     subject: 'Your Koifly password was changed',
     text: [
       'Your Koifly password was changed.',
@@ -18,7 +18,7 @@ const emailMessageTemplates = {
   },
 
   EMAIL_VERIFICATION: {
-    from: 'Koifly <noreply@koifly.com>',
+    from: 'Koifly <noreply@jeffkilpatrick.com>',
     subject: 'Koifly registration',
     text: [
       'You successfully signed in to Koifly application.',
@@ -36,7 +36,7 @@ const emailMessageTemplates = {
   },
 
   PASSWORD_RESET: {
-    from: 'Koifly <noreply@koifly.com>',
+    from: 'Koifly <noreply@jeffkilpatrick.com>',
     subject: 'Koifly password reset',
     text: [
       'You have requested Koifly password reset.',
@@ -54,7 +54,7 @@ const emailMessageTemplates = {
   },
 
   ONE_TIME_LOGIN: {
-    from: 'Koifly <noreply@koifly.com>',
+    from: 'Koifly <noreply@jeffkilpatrick.com>',
     subject: 'Log in to Koifly with your email',
     text: [
       'You have requested one-time-login link.',
