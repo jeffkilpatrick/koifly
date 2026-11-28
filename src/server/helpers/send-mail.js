@@ -12,12 +12,17 @@ export default function sendMail(emailAddress, message, templateData) {
   return new Promise((resolve, reject) => {
     // more options: https://nodemailer.com/smtp/
     const smtpConfig = {
-      host: secrets.mailgunHost,
+      host: secrets.smtpHost,
       auth: {
-        user: secrets.mailgunLogin,
-        pass: secrets.mailgunPassword
+        user: secrets.smtpUser,
+        pass: secrets.smtpPassword
       }
     };
+
+    if (secrets.smtpPort != null) {
+      smtpConfig.port = secrets.smtpPort;
+    }
+
     const transporter = nodeMailer.createTransport(smtpConfig);
 
     message = Object.assign({}, message, { to: emailAddress });
