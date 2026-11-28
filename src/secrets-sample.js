@@ -2,7 +2,7 @@
 
 const secrets = {
   // public data which is different on production and development
-  domain: 'www.example.com',
+  host: 'www.example.com',
   bareDomain: 'example.com',
   protocol: 'http',
   port: {

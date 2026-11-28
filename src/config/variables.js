@@ -15,7 +15,7 @@ const BUILD_DIRNAME = 'static/build';
 
 const ACME_CHALLENGE_DIRNAME = secrets.sslACMEChallengeDir;
 
-const SERVER_HOST = secrets.domain;
+const SERVER_HOST = secrets.host;
 const SERVER_BARE_HOST = secrets.bareDomain;
 const SERVER_PROTOCOL = secrets.protocol;
 const SERVER_HTTPS_PORT = secrets.port.https;
