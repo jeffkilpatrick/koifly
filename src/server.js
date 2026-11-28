@@ -38,7 +38,11 @@ async function start() {
   // all connections
   const serverOptions = {
     host: config.server.host,
-    port: secrets.shouldUseSSL ? config.server.httpsPort : config.server.httpPort
+    port: secrets.shouldUseSSL ? config.server.httpsPort : config.server.httpPort,
+    debug: {
+      request: ['*'],
+      log: ['*']
+    }
   };
 
   // https connection
@@ -68,7 +72,9 @@ async function start() {
     // Enable proxying requests to webpack dev server (proxy handler)
     const H2o2 = require('@hapi/h2o2');
     plugins.push(H2o2);
+  }
 
+  if (process.env.NODE_ENV === 'development') {
     // Enable request logging
     plugins.push({
       plugin: require('@hapi/good'),
