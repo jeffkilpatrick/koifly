@@ -12,12 +12,17 @@ services:
       context: .
       target: prod
     ports:
-      - 80:3000
+      - 80:80
+      - 443:443
+    volumes:
+      - ./public/.well-known:/app/public/.well-known
+      - ./certs:/app/certs
     restart: always
   db:
     image: mysql:8.0
     volumes:
       - koifly-mysql-data:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d
     environment:
       MYSQL_ROOT_PASSWORD: secret
       MYSQL_DATABASE: koifly_dev
