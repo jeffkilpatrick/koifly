@@ -1,0 +1,37 @@
+name: koifly
+
+services:
+  app:
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    pre_start:
+      - command: sh -c 'npm run db_migrate'
+    build:
+      context: .
+      target: prod
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./public/.well-known:/app/public/.well-known
+      - ./certs:/app/certs
+    restart: always
+  db:
+    image: mysql:8.0
+    volumes:
+      - koifly-mysql-data:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: koifly_dev
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  koifly-mysql-data:
