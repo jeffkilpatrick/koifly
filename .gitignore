@@ -1,6 +1,7 @@
 .DS_Store
 *.iml
 .idea/*
+*~
 
 # Generated files:
 nodemon.json
@@ -10,6 +11,7 @@ src/secrets.js
 src/frontend-assets.js
 public/.well-known/*
 
+certs/*
 node_modules/*
 npm-debug.log
 
