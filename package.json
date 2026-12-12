@@ -103,9 +103,9 @@
     "bcrypt@5.1.1": true,
     "core-js@2.6.12": true,
     "core-js@1.2.7": true,
-    "es5-ext@0.10.62": true,
     "fsevents@2.1.2": true,
     "fsevents@2.3.2": true,
-    "nodemon@2.0.15": true
+    "nodemon@2.0.18": true,
+    "es5-ext@0.10.64": true
   }
 }
