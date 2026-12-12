@@ -69,7 +69,7 @@
     "@hapi/h2o2": "10.0.4",
     "@testing-library/react": "9.4.0",
     "assets-webpack-plugin": "7.1.1",
-    "babel-loader": "9.1.3",
+    "babel-loader": "^10.0.0",
     "chai": "^6.3.0",
     "concurrently": "^10.0.7",
     "css-loader": "^7.0.0",
