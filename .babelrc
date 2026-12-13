@@ -10,20 +10,26 @@
           "node": true,
           "opera": "58",
           "safari": "9"
-        },
-        "useBuiltIns": "usage",
-        "corejs": 2
+        }
       }
     ],
     "@babel/preset-react"
   ],
+  "assumptions": {
+    "setClassMethods": true,
+    "constantSuper": true,
+    "noClassCalls": true,
+    "superIsCallableConstructor": true
+  },
   "plugins": [
+    "@babel/plugin-transform-classes",
+    "react-hot-loader/babel",
     [
-      "@babel/plugin-transform-classes",
+      "babel-plugin-polyfill-corejs3",
       {
-        "loose": true
+        "method": "usage-global",
+        "version": 3
       }
-    ],
-    "react-hot-loader/babel"
+    ]
   ]
 }
