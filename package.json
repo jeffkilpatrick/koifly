@@ -53,7 +53,7 @@
     "lodash.orderby": "^4.0.0",
     "lodash.sample": "^4.0.0",
     "lodash.shuffle": "^4.0.0",
-    "mysql2": "3.6.5",
+    "mysql2": "^3.6.5",
     "nodemailer": "^10.0.0",
     "prop-types": "^15.0.0",
     "react": "^16.0.0",
