@@ -24,12 +24,12 @@
     "test": "NODE_ENV=testing ./node_modules/.bin/mocha --config .mocharc.json --recursive ./tests/ --exit"
   },
   "dependencies": {
-    "@babel/core": "7.23.5",
-    "@babel/plugin-transform-classes": "7.23.5",
-    "@babel/polyfill": "7.4.4",
-    "@babel/preset-env": "7.23.5",
-    "@babel/preset-react": "7.23.3",
-    "@babel/register": "7.22.15",
+    "@babel/core": "^7.0.0",
+    "@babel/plugin-transform-classes": "^7.0.0",
+    "@babel/polyfill": "^7.0.0",
+    "@babel/preset-env": "^7.0.0",
+    "@babel/preset-react": "^7.0.0",
+    "@babel/register": "^7.0.0",
     "@hapi/cookie": "12.0.1",
     "@hapi/good": "^9.0.1",
     "@hapi/good-console": "^9.0.1",
@@ -65,7 +65,7 @@
     "sequelize-cli": "^6.0.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "7.23.3",
+    "@babel/eslint-parser": "^7.0.0",
     "@hapi/h2o2": "10.0.4",
     "@testing-library/react": "^11.0.0",
     "assets-webpack-plugin": "7.1.1",
