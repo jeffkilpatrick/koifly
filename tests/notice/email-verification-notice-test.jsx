@@ -1,15 +1,14 @@
 /* eslint-disable no-unused-expressions, no-undef */
 'use strict';
-import React from 'react';
-import { cleanup, fireEvent, render, wait } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import Chai from 'chai';
 import Sinon from 'sinon';
 import sinonChai from 'sinon-chai';
 Chai.use(sinonChai);
 
-import dataService from '../../src/services/data-service';
-import PilotModel from '../../src/models/pilot';
 import EmailVerificationNotice from '../../src/components/common/notice/email-verification-notice';
+import PilotModel from '../../src/models/pilot';
+import dataService from '../../src/services/data-service';
 
 
 describe('EmailVerificationNotice component', () => {
@@ -95,7 +94,7 @@ describe('EmailVerificationNotice component', () => {
       expect(button.value).to.equal('Sending...');
       expect(dataService.sendVerificationEmail).to.have.been.calledOnce;
 
-      await wait(() => getByText(defaults.successNoticeText, { exact: false }));
+      await waitFor(() => getByText(defaults.successNoticeText, { exact: false }));
       const notice = getByText(defaults.successNoticeText, { exact: false });
 
       expect(notice).to.be.ok;
