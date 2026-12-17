@@ -1,27 +1,16 @@
-import React from 'react';
-import { shape, string } from 'prop-types';
-import { withRouter } from 'react-router';
+import { useRef } from 'react';
+import { useLocation } from 'react-router';
 import DomUtil from '../../utils/dom-util';
 
+export default function ScrollToTop({children}) {
+  const prevPathname = useRef(null);
+  const currPathname = useLocation().pathname;
 
-class ScrollToTop extends React.Component {
-  componentDidUpdate(prevProps) {
-    if (this.props.location.pathname !== prevProps.location.pathname) {
-      DomUtil.scrollToTheTop();
-    }
+  if (currPathname !== prevPathname.current) {
+    DomUtil.scrollToTheTop();
   }
 
-  render() {
-    return this.props.children;
-  }
+  prevPathname.current = currPathname;
+
+  return children;
 }
-
-
-ScrollToTop.propTypes = {
-  // Router injected props
-  location: shape({
-    pathname: string.isRequired
-  }).isRequired
-};
-
-export default withRouter(ScrollToTop);
