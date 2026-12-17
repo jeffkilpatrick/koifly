@@ -58,8 +58,8 @@
     "prop-types": "^15.0.0",
     "react": "^17.0.0",
     "react-dom": "^17.0.0",
-    "react-router": "5.0.0",
-    "react-router-dom": "5.0.0",
+    "react-router": "^5.1.0",
+    "react-router-dom": "^5.1.0",
     "rimraf": "^6.0.0",
     "sequelize": "^6.0.0",
     "sequelize-cli": "^6.0.0"
@@ -68,6 +68,7 @@
     "@babel/eslint-parser": "^8.0.0",
     "@hapi/h2o2": "10.0.4",
     "@testing-library/react": "^11.0.0",
+    "@types/react-router-dom": "^5.3.3",
     "assets-webpack-plugin": "7.1.1",
     "babel-loader": "^10.0.0",
     "babel-plugin-polyfill-corejs3": "^1.0.0",
