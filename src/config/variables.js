@@ -75,7 +75,7 @@ if (process.env.NODE_ENV === 'development') {
   });
   Object.assign(config.webpack, {
     port: WEBPACK_DEV_SERVER_PORT,
-    devServerUrl: DEV_SERVER_PROTOCOL + '://' + DEV_SERVER_HOST + ':' + WEBPACK_DEV_SERVER_PORT,
+    devServerUrl: DEV_SERVER_PROTOCOL + '://localhost:' + WEBPACK_DEV_SERVER_PORT,
     // Webpack bundle filename
     outputFilename: '[name]-bundle-[contenthash].js'
   });

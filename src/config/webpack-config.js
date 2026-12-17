@@ -97,7 +97,20 @@ let webpackConfig = {
     new MiniCssExtractPlugin({
       filename: config.webpack.stylesFilename
     })
-  ]
+  ],
+  devServer: {
+    host: '0.0.0.0',
+    port: 3001,
+    allowedHosts: 'all',
+    client: {
+      webSocketURL: {
+      hostname: 'localhost',
+      pathname: '/ws',
+      port: 3001,
+      protocol: 'ws',
+    },
+    }
+  }
 };
 
 
