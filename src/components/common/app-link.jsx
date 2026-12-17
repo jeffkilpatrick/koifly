@@ -1,9 +1,6 @@
-import React from 'react';
-import { func, shape, string } from 'prop-types';
-import { withRouter } from 'react-router';
+import { useHistory } from 'react-router-dom';
 
 require('./app-link.less');
-
 
 /**
  * If component has "href" prop, when user clicks on a link:
@@ -12,14 +9,11 @@ require('./app-link.less');
  *
  * If component has only onClick prop, it will be invoked on a link click.
  */
-class AppLink extends React.Component {
-  constructor() {
-    super();
-    this.handleClick = this.handleClick.bind(this);
-  }
+export default function AppLink({ href, onClick, children }) {
+  const history = useHistory();
 
-  handleClick(e) {
-    if (e && (e.ctrlKey || e.metaKey) && this.props.href) {
+  function handleClick(e) {
+    if (e && (e.ctrlKey || e.metaKey) && href) {
       // Allow default link behaviour when user opens it with Command or Ctrl key pressed.
       return;
     }
@@ -28,40 +22,19 @@ class AppLink extends React.Component {
       e.preventDefault();
     }
 
-    if (this.props.href) {
-      this.props.history.push(this.props.href);
+    if (href) {
+      history.push(href);
       return;
     }
 
-    if (this.props.onClick) {
-      this.props.onClick();
+    if (onClick) {
+      onClick();
     }
   }
 
-  render() {
-    return (
-      <a href={this.props.href} className='app-link' onClick={this.handleClick}>
-        {this.props.children}
-      </a>
-    );
-  }
+  return (
+    <a href={href} onClick={handleClick} className='app-link'>
+      {children}
+    </a>
+  );
 }
-
-
-AppLink.propTypes = {
-  history: shape({ // from withRouter, thus isRequired
-    push: func.isRequired
-  }).isRequired,
-  href: string,
-  onClick: func // will be ignored if "href" prop is passed.
-};
-
-
-let toExport;
-if (process.env.NODE_ENV === 'testing') {
-  toExport = AppLink;
-} else {
-  toExport = withRouter(AppLink);
-}
-
-export default toExport;

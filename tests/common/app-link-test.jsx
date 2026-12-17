@@ -1,8 +1,9 @@
 /* eslint-disable no-unused-expressions, no-undef */
 'use strict';
-import React from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import Chai from 'chai';
+import React from 'react';
+import { MemoryRouter, Route, useLocation } from 'react-router-dom';
 import Sinon from 'sinon';
 import sinonChai from 'sinon-chai';
 Chai.use(sinonChai);
@@ -10,9 +11,17 @@ Chai.use(sinonChai);
 import AppLink from '../../src/components/common/app-link';
 
 
+// Helper to capture location changes
+function LocationTracker({ spy }) {
+  const location = useLocation();
+  React.useEffect(() => {
+    spy(location.pathname);
+  }, [location, spy]);
+  return null;
+}
 describe('AppLink component', () => {
-  let history;
-  let handleClick;
+  let handleClickSpy;
+  let locationSpy;
 
   const mocks = {
     childText: 'test child type',
@@ -20,10 +29,8 @@ describe('AppLink component', () => {
   };
 
   beforeEach(() => {
-    handleClick = Sinon.spy();
-    history = {
-      push: Sinon.spy()
-    };
+    handleClickSpy = Sinon.spy();
+    locationSpy = Sinon.spy();
   });
 
   afterEach(() => {
@@ -32,39 +39,50 @@ describe('AppLink component', () => {
 
   it('will push new router url if href prop is passed', () => {
     const { getByText } = render(
-      <AppLink href={mocks.href} history={history} onClick={handleClick}>
-        {mocks.childText}
-      </AppLink>
+      <MemoryRouter>
+        <LocationTracker spy={locationSpy} />
+        <Route path="*">
+          <AppLink href={mocks.href} history={history} onClick={handleClickSpy}>
+            {mocks.childText}
+          </AppLink>
+        </Route>
+      </MemoryRouter>
     );
     const appLink = getByText(mocks.childText);
     fireEvent.click(appLink);
 
-    expect(history.push).to.have.been.calledWith(mocks.href);
-    expect(handleClick).to.not.be.called;
+    expect(locationSpy.callCount).to.equal(2);
+    expect(locationSpy).to.have.been.calledWith(mocks.href);
+    expect(handleClickSpy).to.not.be.called;
   });
 
   it('will allow for a link default behaviour if ctrl button was pressed', () => {
     const { getByText } = render(
-      <AppLink href={mocks.href} onClick={handleClick}>
-        {mocks.childText}
-      </AppLink>
+      <MemoryRouter>
+        <LocationTracker spy={locationSpy} />
+        <Route path="*">
+          <AppLink href={mocks.href} onClick={handleClickSpy}>
+            {mocks.childText}
+          </AppLink>
+        </Route>
+      </MemoryRouter>
     );
     const appLink = getByText(mocks.childText);
     fireEvent.click(appLink, { ctrlKey: true });
 
-    expect(history.push).to.not.be.called;
-    expect(handleClick).to.not.be.called;
+    expect(locationSpy.callCount).to.equal(1);
+    expect(handleClickSpy).to.not.be.called;
   });
 
   it('if only onClick prop was passed will call it', () => {
     const { getByText } = render(
-      <AppLink onClick={handleClick}>
+      <AppLink onClick={handleClickSpy}>
         {mocks.childText}
       </AppLink>
     );
     const appLink = getByText(mocks.childText);
     fireEvent.click(appLink);
 
-    expect(handleClick).to.have.been.calledOnce;
+    expect(handleClickSpy).to.have.been.calledOnce;
   });
 });
